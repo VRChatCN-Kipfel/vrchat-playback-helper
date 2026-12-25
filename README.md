@@ -2,6 +2,17 @@
 
 面向 VRChat 玩家与地图作者的跨浏览器 Manifest V3 扩展（支持 Chrome/Edge `.crx/.zip` 与 Firefox `.xpi`），将视频与音乐链接在本地格式化为 `api.kipfel.link` 播放地址，并支持在用户主动授权后一键推送歌单 / B 站分 P 到自定义世界槽位。
 
+## 解析服务与文档来源
+
+本扩展是基于 [kipfel.link](https://docs.api.vrchat.kipfel.wiki) 公开接口规范编写的配套辅助工具：
+
+- **解析接口**：`https://api.kipfel.link`
+- **官方接口文档**：<https://docs.api.vrchat.kipfel.wiki>
+- **文档源码仓库**：<https://github.com/xiaoxnmv/docs.api.vrchat>
+- **服务引导站**：<https://www.kipfel.wiki/>
+
+> 接口行为、平台支持范围、世界 ID 申请方式及错误码定义均以官方接口文档为准。
+
 ## 核心特性
 
 - **默认 `v4` 统一入口**：自动生成 `https://api.kipfel.link/v4/vrc?...&url=<encoded>`（可选切换为 `v1`），保证 `cdn`、`track`、`vocal`、`world` 在前、`url=` 在末尾且完整编码。

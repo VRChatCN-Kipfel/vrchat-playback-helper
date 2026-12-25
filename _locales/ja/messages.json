@@ -3,7 +3,7 @@
     "message": "VRChat 再生アシスタント"
   },
   "extDescription": {
-    "message": "動画や音楽のURLを kipfel.link 形式の VRChat 再生リンクに変換し、任意でカスタムワールドのスロットへ送信できます。"
+    "message": "api.kipfel.link 対応の VRChat 再生リンク変換ツール。動画・音楽URLをローカルで整形し、任意でカスタムワールドスロットへ送信できます。"
   },
   "ctxCopyLink": {
     "message": "VRChat 再生リンクをコピー（kipfel.link）"

@@ -3,7 +3,7 @@
     "message": "VRChat Playback Helper"
   },
   "extDescription": {
-    "message": "Format video and music URLs for kipfel.link VRChat players and optionally push playlists to your custom world slot."
+    "message": "Format video and music URLs for VRChat players using api.kipfel.link, with optional custom world slot push."
   },
   "ctxCopyLink": {
     "message": "Copy as VRChat Playback Link (kipfel.link)"

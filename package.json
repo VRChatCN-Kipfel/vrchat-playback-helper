@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "VRChat 播放小助手 - 将视频与音乐链接格式化为 kipfel.link VRChat 播放地址（CRX / XPI）",
+  "description": "VRChat 播放小助手 - 基于 api.kipfel.link（docs.api.vrchat.kipfel.wiki）的跨浏览器 MV3 扩展（CRX / XPI）",
   "license": "MIT",
   "author": "VRChatCN-Kipfel",
   "homepage": "https://github.com/VRChatCN-Kipfel/vrchat-playback-helper#readme",

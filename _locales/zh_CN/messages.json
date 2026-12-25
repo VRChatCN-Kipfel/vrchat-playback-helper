@@ -3,7 +3,7 @@
     "message": "VRChat 播放小助手"
   },
   "extDescription": {
-    "message": "将视频与音乐链接格式化为 kipfel.link VRChat 播放地址，并支持按需推送至自定义世界槽位。"
+    "message": "基于 api.kipfel.link 的 VRChat 链接格式化助手：本地生成视频与音乐播放地址，并支持按需推送至自定义世界槽位。"
   },
   "ctxCopyLink": {
     "message": "复制为 VRChat 播放链接（kipfel.link）"
