@@ -1,0 +1,13 @@
+{
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "clipboardWrite",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  }
+}

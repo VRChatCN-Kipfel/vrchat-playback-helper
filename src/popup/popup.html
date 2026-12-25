@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VRChat 播放小助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <img src="../assets/icon-48.png" alt="Logo" class="logo" />
+          <span class="title" data-i18n="extName">VRChat 播放小助手</span>
+        </div>
+        <button id="open-options" class="link-btn" type="button" data-i18n="btnOpenOptions">设置</button>
+      </header>
+
+      <section class="status-row">
+        <span id="platform-badge" class="badge">—</span>
+        <span id="kind-badge" class="badge badge-subtle">—</span>
+      </section>
+
+      <p id="notice" class="notice" hidden></p>
+
+      <section class="controls">
+        <div class="field">
+          <label for="api-version" data-i18n="labelApiVersion">接口版本</label>
+          <select id="api-version">
+            <option value="v4" data-i18n="labelApiV4">v4 统一入口（推荐）</option>
+            <option value="v1" data-i18n="labelApiV1">v1 核心接口</option>
+          </select>
+        </div>
+
+        <div id="music-controls" class="music-box" hidden>
+          <div class="field">
+            <label for="music-track" data-i18n="labelTrack">音轨模式</label>
+            <select id="music-track">
+              <option value="original" data-i18n="trackOriginal">原唱</option>
+              <option value="accompaniment" data-i18n="trackAccompaniment">伴奏</option>
+            </select>
+          </div>
+          <div id="vocal-row" class="field" hidden>
+            <label for="vocal-level">
+              <span data-i18n="labelVocal">人声比例</span>:
+              <strong id="vocal-value">18</strong>
+            </label>
+            <input id="vocal-level" type="range" min="0" max="100" step="1" value="18" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="preview" data-i18n="labelPreview">生成地址预览</label>
+          <textarea id="preview" rows="3" readonly></textarea>
+          <span class="hint" data-i18n="labelLocalOnly">纯本地拼接，不发送数据</span>
+        </div>
+
+        <div class="field">
+          <label data-i18n="labelDisplayMode">按钮显示方式</label>
+          <div class="toggle-row">
+            <label class="toggle-item">
+              <input id="toggle-floating" type="checkbox" checked />
+              <span data-i18n="labelEnableFloating">右上角悬浮窗</span>
+            </label>
+            <label class="toggle-item">
+              <input id="toggle-inline" type="checkbox" checked />
+              <span data-i18n="labelEnableInline">页面原生嵌入</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <footer class="actions">
+        <button id="copy-btn" class="btn btn-primary" type="button" data-i18n="btnCopyVrc">复制 VRC 链接</button>
+        <button id="push-btn" class="btn btn-secondary" type="button" data-i18n="btnPushWorld" hidden>推送到世界</button>
+      </footer>
+
+      <p id="toast" class="toast" hidden></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

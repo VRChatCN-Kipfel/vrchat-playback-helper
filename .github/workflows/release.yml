@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve and validate version
+        id: version
+        run: |
+          PKG_VERSION=$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('package.json','utf8')).version);")
+          MANIFEST_VERSION=$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync('manifests/base.json','utf8')).version);")
+          if [ "$PKG_VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "Version mismatch: package.json=$PKG_VERSION, manifests/base.json=$MANIFEST_VERSION" >&2
+            exit 1
+          fi
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG_VERSION="${GITHUB_REF_NAME#v}"
+            if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+              echo "Tag mismatch: tag=${GITHUB_REF_NAME}, package.json=${PKG_VERSION}" >&2
+              exit 1
+            fi
+          fi
+          echo "version=${PKG_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build and pack extensions
+        run: npm run pack
+
+      - name: Check generated JavaScript syntax
+        run: |
+          node --check dist/chrome/content/index.js
+          node --check dist/firefox/content/index.js
+          node --check dist/chrome/background/index.js
+          node --check dist/firefox/background/index.js
+          node --check dist/chrome/popup/popup.js
+          node --check dist/chrome/options/options.js
+          node --check dist/chrome/offscreen/offscreen.js
+
+      - name: Validate built manifests and version
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const expected = '${{ steps.version.outputs.version }}';
+            for (const f of ['dist/chrome/manifest.json', 'dist/firefox/manifest.json']) {
+              const m = JSON.parse(fs.readFileSync(f, 'utf8'));
+              if (m.version !== expected) {
+                throw new Error(f + ' version mismatch: ' + m.version + ' !== ' + expected);
+              }
+            }
+            for (const f of ['dist/chrome/_locales/zh_CN/messages.json', 'dist/chrome/_locales/ja/messages.json', 'dist/chrome/_locales/en/messages.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+            }
+            console.log('All built manifests and locales valid for v' + expected);
+          "
+
+      - name: Prepare versioned release assets and checksums
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          cp dist/vrchat-playback-helper-chrome.zip "dist/vrchat-playback-helper-${V}-chrome.zip"
+          cp dist/vrchat-playback-helper-firefox.xpi "dist/vrchat-playback-helper-${V}-firefox.xpi"
+          git archive --format=zip --output="dist/vrchat-playback-helper-${V}-source.zip" HEAD
+          (
+            cd dist
+            sha256sum \
+              "vrchat-playback-helper-${V}-chrome.zip" \
+              "vrchat-playback-helper-${V}-firefox.xpi" \
+              "vrchat-playback-helper-${V}-source.zip" > SHA256SUMS.txt
+          )
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vrchat-playback-helper-release-${{ steps.version.outputs.version }}
+          path: |
+            dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-chrome.zip
+            dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-firefox.xpi
+            dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-source.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/vrchat-playback-helper-${V}-chrome.zip" \
+            "dist/vrchat-playback-helper-${V}-firefox.xpi" \
+            "dist/vrchat-playback-helper-${V}-source.zip" \
+            dist/SHA256SUMS.txt \
+            --generate-notes

@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build and pack extensions
+        run: npm run pack
+
+      - name: Check generated JavaScript syntax
+        run: |
+          node --check dist/chrome/content/index.js
+          node --check dist/firefox/content/index.js
+          node --check dist/chrome/background/index.js
+          node --check dist/firefox/background/index.js
+          node --check dist/chrome/popup/popup.js
+          node --check dist/chrome/options/options.js
+          node --check dist/chrome/offscreen/offscreen.js
+
+      - name: Validate manifests and locales JSON
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const files = [
+              'package.json',
+              'dist/chrome/manifest.json',
+              'dist/firefox/manifest.json',
+              'dist/chrome/_locales/zh_CN/messages.json',
+              'dist/chrome/_locales/ja/messages.json',
+              'dist/chrome/_locales/en/messages.json'
+            ];
+            for (const f of files) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+            }
+            console.log('All JSON files are valid.');
+          "
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: vrchat-playback-helper-packages
+          path: |
+            dist/vrchat-playback-helper-chrome.zip
+            dist/vrchat-playback-helper-firefox.xpi
+          if-no-files-found: error

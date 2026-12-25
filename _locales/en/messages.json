@@ -1,0 +1,216 @@
+{
+  "extName": {
+    "message": "VRChat Playback Helper"
+  },
+  "extDescription": {
+    "message": "Format video and music URLs for kipfel.link VRChat players and optionally push playlists to your custom world slot."
+  },
+  "ctxCopyLink": {
+    "message": "Copy as VRChat Playback Link (kipfel.link)"
+  },
+  "btnCopyVrc": {
+    "message": "Copy VRC Link"
+  },
+  "btnCopied": {
+    "message": "Copied!"
+  },
+  "btnCopyFailed": {
+    "message": "Copy failed"
+  },
+  "btnPushWorld": {
+    "message": "Push to World"
+  },
+  "btnPushing": {
+    "message": "Pushing…"
+  },
+  "btnPushed": {
+    "message": "Pushed to world slot"
+  },
+  "btnCollapse": {
+    "message": "Collapse"
+  },
+  "btnExpand": {
+    "message": "Open VRChat Playback Helper"
+  },
+  "btnOpenOptions": {
+    "message": "Settings"
+  },
+  "trackOriginal": {
+    "message": "Original"
+  },
+  "trackAccompaniment": {
+    "message": "Inst."
+  },
+  "labelApiVersion": {
+    "message": "API Version"
+  },
+  "labelApiV4": {
+    "message": "v4 Unified (Recommended)"
+  },
+  "labelApiV1": {
+    "message": "v1 Core Endpoints"
+  },
+  "labelTrack": {
+    "message": "Track"
+  },
+  "labelVocal": {
+    "message": "Vocal Level"
+  },
+  "labelCdn": {
+    "message": "Music Line (Optional)"
+  },
+  "placeholderCdn": {
+    "message": "e.g. aly (blank for default)"
+  },
+  "labelWorld": {
+    "message": "Custom World ID (Optional)"
+  },
+  "placeholderWorld": {
+    "message": "1–64 letters, digits, or underscores"
+  },
+  "labelPreview": {
+    "message": "Formatted URL Preview"
+  },
+  "labelLocalOnly": {
+    "message": "Formatted locally — no data sent"
+  },
+  "labelCurrentPage": {
+    "message": "Current Page"
+  },
+  "labelNoActiveUrl": {
+    "message": "Cannot read this page's URL (e.g. browser internal page)."
+  },
+  "labelUnsupported": {
+    "message": "Unsupported platform: $PLATFORM$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelUnknownPlatform": {
+    "message": "Unrecognized site (still formatted with v4)"
+  },
+  "labelYoutubeHint": {
+    "message": "YouTube pages do not receive injected buttons; formatting is local via the popup only."
+  },
+  "kindVideo": {
+    "message": "Video"
+  },
+  "kindMusic": {
+    "message": "Music"
+  },
+  "kindPlaylist": {
+    "message": "Playlist"
+  },
+  "kindLive": {
+    "message": "Live"
+  },
+  "kindUnknown": {
+    "message": "Link"
+  },
+  "optionsTitle": {
+    "message": "VRChat Playback Helper — Settings"
+  },
+  "optionsSubtitle": {
+    "message": "Works completely offline by default using local v4 link formatting."
+  },
+  "sectionDefaultApi": {
+    "message": "Default API & Music Options"
+  },
+  "sectionWorldSlot": {
+    "message": "World Slot Push (Optional Network)"
+  },
+  "worldSlotHint": {
+    "message": "Only sends the current media link and your world ID to https://api.kipfel.link/p after you grant access and click Push to World. The default public pool is disabled; enter your enabled custom world ID."
+  },
+  "labelEnableWorldPush": {
+    "message": "Enable Push to World Slot (/p)"
+  },
+  "btnGrantPermission": {
+    "message": "Grant access to api.kipfel.link"
+  },
+  "btnRevokePermission": {
+    "message": "Revoke network access"
+  },
+  "permGranted": {
+    "message": "Granted (requests sent only on Push click)"
+  },
+  "permDenied": {
+    "message": "Not granted (local-only offline mode)"
+  },
+  "worldInvalid": {
+    "message": "World ID must be 1–64 ASCII letters, digits, or underscores, and cannot be 'public'."
+  },
+  "sectionLanguage": {
+    "message": "UI Language"
+  },
+  "langAuto": {
+    "message": "Browser default"
+  },
+  "langZhCN": {
+    "message": "简体中文"
+  },
+  "langJa": {
+    "message": "日本語"
+  },
+  "langEn": {
+    "message": "English"
+  },
+  "sectionSites": {
+    "message": "Floating Button on Detail Pages"
+  },
+  "sitesHint": {
+    "message": "Turn off a site to hide its floating button. Toolbar popup and context menu will continue to work."
+  },
+  "labelDisplayMode": {
+    "message": "Button Display"
+  },
+  "labelEnableFloating": {
+    "message": "Top-right floating"
+  },
+  "labelEnableInline": {
+    "message": "Inline in page"
+  },
+  "displayModeHint": {
+    "message": "Both the top-right floating pill and native inline buttons on supported sites are enabled by default. Toggle either independently."
+  },
+  "btnSave": {
+    "message": "Save Settings"
+  },
+  "msgSaved": {
+    "message": "Settings saved"
+  },
+  "errPermissionRequired": {
+    "message": "Access to api.kipfel.link is not granted. Enable and grant it in Settings."
+  },
+  "errWorldRequired": {
+    "message": "Please set your custom world ID in Settings first."
+  },
+  "errPublicPoolDisabled": {
+    "message": "The default public pool is disabled. Use your enabled custom world ID."
+  },
+  "errWorldDisabled": {
+    "message": "This world ID has been disabled."
+  },
+  "errWorldNotFound": {
+    "message": "World or slot record not found. Verify your world ID is enabled."
+  },
+  "errSlotPoolFull": {
+    "message": "The slot pool is full and older records are still protected."
+  },
+  "errNetwork": {
+    "message": "Request failed. Please check your network connection."
+  },
+  "errPushUnsupported": {
+    "message": "This page is not a supported playlist or Bilibili multi-part video."
+  },
+  "errGeneric": {
+    "message": "Action failed: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  }
+}

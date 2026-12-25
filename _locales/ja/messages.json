@@ -1,0 +1,216 @@
+{
+  "extName": {
+    "message": "VRChat 再生アシスタント"
+  },
+  "extDescription": {
+    "message": "動画や音楽のURLを kipfel.link 形式の VRChat 再生リンクに変換し、任意でカスタムワールドのスロットへ送信できます。"
+  },
+  "ctxCopyLink": {
+    "message": "VRChat 再生リンクをコピー（kipfel.link）"
+  },
+  "btnCopyVrc": {
+    "message": "VRCリンクをコピー"
+  },
+  "btnCopied": {
+    "message": "コピーしました！"
+  },
+  "btnCopyFailed": {
+    "message": "コピー失敗"
+  },
+  "btnPushWorld": {
+    "message": "ワールドへ送信"
+  },
+  "btnPushing": {
+    "message": "送信中…"
+  },
+  "btnPushed": {
+    "message": "ワールドスロットに送信しました"
+  },
+  "btnCollapse": {
+    "message": "折りたたむ"
+  },
+  "btnExpand": {
+    "message": "VRChat 再生アシスタントを開く"
+  },
+  "btnOpenOptions": {
+    "message": "設定"
+  },
+  "trackOriginal": {
+    "message": "原曲"
+  },
+  "trackAccompaniment": {
+    "message": "伴奏"
+  },
+  "labelApiVersion": {
+    "message": "API バージョン"
+  },
+  "labelApiV4": {
+    "message": "v4 統合エンドポイント（推奨）"
+  },
+  "labelApiV1": {
+    "message": "v1 コア API"
+  },
+  "labelTrack": {
+    "message": "トラック"
+  },
+  "labelVocal": {
+    "message": "ボーカル比率"
+  },
+  "labelCdn": {
+    "message": "音楽ライン（任意）"
+  },
+  "placeholderCdn": {
+    "message": "例: aly（空欄でデフォルト）"
+  },
+  "labelWorld": {
+    "message": "カスタムワールド ID（任意）"
+  },
+  "placeholderWorld": {
+    "message": "1〜64文字の英数字・アンダースコア"
+  },
+  "labelPreview": {
+    "message": "生成URLプレビュー"
+  },
+  "labelLocalOnly": {
+    "message": "ローカル生成のみ（外部送信なし）"
+  },
+  "labelCurrentPage": {
+    "message": "現在のページ"
+  },
+  "labelNoActiveUrl": {
+    "message": "このページの URL は読み取れません（ブラウザ内部ページなど）。"
+  },
+  "labelUnsupported": {
+    "message": "非対応のプラットフォームです：$PLATFORM$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelUnknownPlatform": {
+    "message": "未認識のサイト（v4 形式で変換可能）"
+  },
+  "labelYoutubeHint": {
+    "message": "YouTube ではページ内にボタンを注入せず、ポップアップからローカル変換のみ行います。"
+  },
+  "kindVideo": {
+    "message": "動画"
+  },
+  "kindMusic": {
+    "message": "音楽"
+  },
+  "kindPlaylist": {
+    "message": "プレイリスト"
+  },
+  "kindLive": {
+    "message": "配信"
+  },
+  "kindUnknown": {
+    "message": "リンク"
+  },
+  "optionsTitle": {
+    "message": "VRChat 再生アシスタント — 設定"
+  },
+  "optionsSubtitle": {
+    "message": "デフォルトではローカルの v4 リンク生成のみで動作し、外部サーバーへデータを送信しません。"
+  },
+  "sectionDefaultApi": {
+    "message": "デフォルト API と音楽パラメータ"
+  },
+  "sectionWorldSlot": {
+    "message": "ワールドスロット送信（任意の通信機能）"
+  },
+  "worldSlotHint": {
+    "message": "通信権限を許可して「ワールドへ送信」をクリックしたときのみ、現在のリンクとワールド ID を https://api.kipfel.link/p へ送信します。public プールは停止中のため、有効なカスタムワールド ID が必要です。"
+  },
+  "labelEnableWorldPush": {
+    "message": "「ワールドスロットへ送信（/p）」を有効にする"
+  },
+  "btnGrantPermission": {
+    "message": "api.kipfel.link へのアクセスを許可"
+  },
+  "btnRevokePermission": {
+    "message": "通信権限を取り消す"
+  },
+  "permGranted": {
+    "message": "許可済み（送信クリック時のみ api.kipfel.link へ接続）"
+  },
+  "permDenied": {
+    "message": "未許可（完全ローカルモード）"
+  },
+  "worldInvalid": {
+    "message": "ワールド ID は 1〜64 文字の英数字またはアンダースコアのみ指定できます（public は不可）。"
+  },
+  "sectionLanguage": {
+    "message": "表示言語"
+  },
+  "langAuto": {
+    "message": "ブラウザに合わせる"
+  },
+  "langZhCN": {
+    "message": "简体中文"
+  },
+  "langJa": {
+    "message": "日本語"
+  },
+  "langEn": {
+    "message": "English"
+  },
+  "sectionSites": {
+    "message": "詳細ページのフローティングボタン"
+  },
+  "sitesHint": {
+    "message": "オフにしたサイトではフローティングボタンやページ内埋め込みボタンを表示しません（ツールバーや右クリックメニューからは引き続き利用できます）。"
+  },
+  "labelDisplayMode": {
+    "message": "ボタン表示モード"
+  },
+  "labelEnableFloating": {
+    "message": "右上フローティング"
+  },
+  "labelEnableInline": {
+    "message": "ページ内埋め込み"
+  },
+  "displayModeHint": {
+    "message": "デフォルトでは右上フローティングと主要サイトの埋め込みボタンの両方が有効です。個別に切り替えできます。"
+  },
+  "btnSave": {
+    "message": "設定を保存"
+  },
+  "msgSaved": {
+    "message": "設定を保存しました"
+  },
+  "errPermissionRequired": {
+    "message": "api.kipfel.link へのアクセスが許可されていません。設定画面から有効化してください。"
+  },
+  "errWorldRequired": {
+    "message": "先に設定画面でカスタムワールド ID を入力してください。"
+  },
+  "errPublicPoolDisabled": {
+    "message": "デフォルトの public プールは停止されています。カスタムワールド ID を使用してください。"
+  },
+  "errWorldDisabled": {
+    "message": "このワールド ID は無効化されています。"
+  },
+  "errWorldNotFound": {
+    "message": "指定されたワールドまたはスロットが見つかりません。"
+  },
+  "errSlotPoolFull": {
+    "message": "スロットプールが満杯で、既存レコードの保護期間中です。"
+  },
+  "errNetwork": {
+    "message": "通信に失敗しました。ネットワーク接続を確認してください。"
+  },
+  "errPushUnsupported": {
+    "message": "このページは対応するプレイリストまたは Bilibili 分割動画・コレクションではありません。"
+  },
+  "errGeneric": {
+    "message": "操作に失敗しました：$DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  }
+}

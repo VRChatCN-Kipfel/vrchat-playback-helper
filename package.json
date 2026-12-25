@@ -1,0 +1,36 @@
+{
+  "name": "vrchat-playback-helper",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "VRChat 播放小助手 - 将视频与音乐链接格式化为 kipfel.link VRChat 播放地址（CRX / XPI）",
+  "license": "MIT",
+  "author": "VRChatCN-Kipfel",
+  "homepage": "https://github.com/VRChatCN-Kipfel/vrchat-playback-helper#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VRChatCN-Kipfel/vrchat-playback-helper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VRChatCN-Kipfel/vrchat-playback-helper/issues"
+  },
+  "keywords": [
+    "vrchat",
+    "browser-extension",
+    "manifest-v3",
+    "chrome-extension",
+    "firefox-addon",
+    "kipfel"
+  ],
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "pack": "node scripts/build.mjs --pack"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

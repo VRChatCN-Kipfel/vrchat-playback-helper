@@ -1,0 +1,216 @@
+{
+  "extName": {
+    "message": "VRChat 播放小助手"
+  },
+  "extDescription": {
+    "message": "将视频与音乐链接格式化为 kipfel.link VRChat 播放地址，并支持按需推送至自定义世界槽位。"
+  },
+  "ctxCopyLink": {
+    "message": "复制为 VRChat 播放链接（kipfel.link）"
+  },
+  "btnCopyVrc": {
+    "message": "复制 VRC 链接"
+  },
+  "btnCopied": {
+    "message": "已复制！"
+  },
+  "btnCopyFailed": {
+    "message": "复制失败"
+  },
+  "btnPushWorld": {
+    "message": "推送到世界"
+  },
+  "btnPushing": {
+    "message": "推送中…"
+  },
+  "btnPushed": {
+    "message": "已推送到世界槽位"
+  },
+  "btnCollapse": {
+    "message": "收起"
+  },
+  "btnExpand": {
+    "message": "展开 VRChat 播放小助手"
+  },
+  "btnOpenOptions": {
+    "message": "设置"
+  },
+  "trackOriginal": {
+    "message": "原唱"
+  },
+  "trackAccompaniment": {
+    "message": "伴奏"
+  },
+  "labelApiVersion": {
+    "message": "接口版本"
+  },
+  "labelApiV4": {
+    "message": "v4 统一入口（推荐）"
+  },
+  "labelApiV1": {
+    "message": "v1 核心接口"
+  },
+  "labelTrack": {
+    "message": "音轨模式"
+  },
+  "labelVocal": {
+    "message": "人声比例"
+  },
+  "labelCdn": {
+    "message": "音乐线路（可选）"
+  },
+  "placeholderCdn": {
+    "message": "例如 aly（留空走默认）"
+  },
+  "labelWorld": {
+    "message": "自定义世界 ID（可选）"
+  },
+  "placeholderWorld": {
+    "message": "1-64 位字母/数字/下划线"
+  },
+  "labelPreview": {
+    "message": "生成地址预览"
+  },
+  "labelLocalOnly": {
+    "message": "纯本地拼接，不发送数据"
+  },
+  "labelCurrentPage": {
+    "message": "当前页面"
+  },
+  "labelNoActiveUrl": {
+    "message": "无法读取当前页面地址（如浏览器内部页面）。"
+  },
+  "labelUnsupported": {
+    "message": "暂不支持该平台：$PLATFORM$",
+    "placeholders": {
+      "platform": {
+        "content": "$1"
+      }
+    }
+  },
+  "labelUnknownPlatform": {
+    "message": "未识别平台（仍可尝试 v4 拼接）"
+  },
+  "labelYoutubeHint": {
+    "message": "YouTube 仅通过弹窗本地拼接，不在页面注入按钮。"
+  },
+  "kindVideo": {
+    "message": "视频"
+  },
+  "kindMusic": {
+    "message": "音乐"
+  },
+  "kindPlaylist": {
+    "message": "歌单"
+  },
+  "kindLive": {
+    "message": "直播"
+  },
+  "kindUnknown": {
+    "message": "链接"
+  },
+  "optionsTitle": {
+    "message": "VRChat 播放小助手 — 设置"
+  },
+  "optionsSubtitle": {
+    "message": "默认使用纯本地 v4 链接拼接，不会向外部服务器发送任何数据。"
+  },
+  "sectionDefaultApi": {
+    "message": "默认接口与音乐参数"
+  },
+  "sectionWorldSlot": {
+    "message": "世界槽位推送（可选联网）"
+  },
+  "worldSlotHint": {
+    "message": "仅在你手动授权并点击「推送到世界」时，才会向 https://api.kipfel.link/p 发送当前媒体链接与你的世界 ID。公共池 public 已停用，需填写已开通的自定义世界 ID。"
+  },
+  "labelEnableWorldPush": {
+    "message": "启用「推送到世界槽位（/p）」功能"
+  },
+  "btnGrantPermission": {
+    "message": "授权访问 api.kipfel.link"
+  },
+  "btnRevokePermission": {
+    "message": "撤销联网权限"
+  },
+  "permGranted": {
+    "message": "已授权（仅在点击推送时请求 api.kipfel.link）"
+  },
+  "permDenied": {
+    "message": "未授权（当前为纯本地离线模式）"
+  },
+  "worldInvalid": {
+    "message": "世界 ID 仅限 1–64 位英文字母、数字或下划线，且不能为已停用的 public。"
+  },
+  "sectionLanguage": {
+    "message": "界面语言"
+  },
+  "langAuto": {
+    "message": "跟随浏览器"
+  },
+  "langZhCN": {
+    "message": "简体中文"
+  },
+  "langJa": {
+    "message": "日本語"
+  },
+  "langEn": {
+    "message": "English"
+  },
+  "sectionSites": {
+    "message": "详情页悬浮按钮"
+  },
+  "sitesHint": {
+    "message": "关闭某个站点后，该站点不再显示悬浮窗或页面内嵌按钮（仍可通过工具栏图标或右键菜单使用）。"
+  },
+  "labelDisplayMode": {
+    "message": "按钮显示方式"
+  },
+  "labelEnableFloating": {
+    "message": "右上角悬浮窗"
+  },
+  "labelEnableInline": {
+    "message": "页面原生嵌入"
+  },
+  "displayModeHint": {
+    "message": "默认同时开启右上角悬浮窗与高频站点原生嵌入按钮，可分别独立开关。"
+  },
+  "btnSave": {
+    "message": "保存设置"
+  },
+  "msgSaved": {
+    "message": "设置已保存"
+  },
+  "errPermissionRequired": {
+    "message": "尚未授权访问 api.kipfel.link，请先在设置页启用并授权。"
+  },
+  "errWorldRequired": {
+    "message": "请先在设置页填写已开通的自定义世界 ID。"
+  },
+  "errPublicPoolDisabled": {
+    "message": "默认公共池 public 已停用，请改用已开通的自定义世界 ID。"
+  },
+  "errWorldDisabled": {
+    "message": "该世界 ID 已被停用。"
+  },
+  "errWorldNotFound": {
+    "message": "找不到对应的世界或槽位记录，请确认世界 ID 是否已开通。"
+  },
+  "errSlotPoolFull": {
+    "message": "该世界槽位池已满，且老记录仍在保护期内。"
+  },
+  "errNetwork": {
+    "message": "请求失败，请检查网络连接。"
+  },
+  "errPushUnsupported": {
+    "message": "当前页面不是支持的歌单或 B 站分 P / 合集链接。"
+  },
+  "errGeneric": {
+    "message": "操作失败：$DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  }
+}

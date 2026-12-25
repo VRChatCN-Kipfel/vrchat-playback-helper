@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VRChat 播放小助手 — 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <img src="../assets/icon-128.png" alt="Logo" class="logo" />
+        <div>
+          <h1 data-i18n="optionsTitle">VRChat 播放小助手 — 设置</h1>
+          <p class="subtitle" data-i18n="optionsSubtitle">默认使用纯本地 v4 链接拼接，不会向外部服务器发送任何数据。</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2 data-i18n="sectionDefaultApi">默认接口与音乐参数</h2>
+        <div class="grid">
+          <label class="field">
+            <span data-i18n="labelApiVersion">接口版本</span>
+            <select id="api-version">
+              <option value="v4" data-i18n="labelApiV4">v4 统一入口（推荐）</option>
+              <option value="v1" data-i18n="labelApiV1">v1 核心接口</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelTrack">音轨模式</span>
+            <select id="music-track">
+              <option value="original" data-i18n="trackOriginal">原唱</option>
+              <option value="accompaniment" data-i18n="trackAccompaniment">伴奏</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span><span data-i18n="labelVocal">人声比例</span> (<strong id="vocal-value">18</strong>)</span>
+            <input id="vocal-level" type="range" min="0" max="100" step="1" value="18" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelCdn">音乐线路（可选）</span>
+            <input id="music-cdn" type="text" data-i18n-placeholder="placeholderCdn" placeholder="例如 aly（留空走默认）" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="sectionWorldSlot">世界槽位推送（可选联网）</h2>
+        <p class="hint" data-i18n="worldSlotHint">
+          仅在你手动授权并点击「推送到世界」时，才会向 https://api.kipfel.link/p 发送当前媒体链接与你的世界 ID。公共池 public 已停用，需填写已开通的自定义世界 ID。
+        </p>
+
+        <label class="checkbox-row">
+          <input id="enable-world-push" type="checkbox" />
+          <span data-i18n="labelEnableWorldPush">启用「推送到世界槽位（/p）」功能</span>
+        </label>
+
+        <label class="field">
+          <span data-i18n="labelWorld">自定义世界 ID（可选）</span>
+          <input id="world-id" type="text" maxlength="64" data-i18n-placeholder="placeholderWorld" placeholder="1-64 位字母/数字/下划线" />
+          <span id="world-error" class="error-text" hidden></span>
+        </label>
+
+        <div class="perm-row">
+          <span id="perm-status" class="perm-badge">—</span>
+          <button id="grant-perm" class="btn btn-secondary" type="button" data-i18n="btnGrantPermission">授权访问 api.kipfel.link</button>
+          <button id="revoke-perm" class="btn btn-danger" type="button" data-i18n="btnRevokePermission" hidden>撤销联网权限</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="sectionLanguage">界面语言</h2>
+        <label class="field narrow">
+          <select id="ui-lang">
+            <option value="auto" data-i18n="langAuto">跟随浏览器</option>
+            <option value="zh_CN" data-i18n="langZhCN">简体中文</option>
+            <option value="ja" data-i18n="langJa">日本語</option>
+            <option value="en" data-i18n="langEn">English</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="sectionSites">详情页悬浮按钮</h2>
+        <p class="hint" data-i18n="displayModeHint">默认同时开启右上角悬浮窗与高频站点原生嵌入按钮，可分别独立开关。</p>
+        <div class="site-grid">
+          <label class="site-item">
+            <input id="enable-floating-btn" type="checkbox" checked />
+            <span data-i18n="labelEnableFloating">右上角悬浮窗</span>
+          </label>
+          <label class="site-item">
+            <input id="enable-inline-btn" type="checkbox" checked />
+            <span data-i18n="labelEnableInline">页面原生嵌入</span>
+          </label>
+        </div>
+        <p class="hint" data-i18n="sitesHint">关闭某个站点后，该站点不再显示悬浮窗或页面内嵌按钮（仍可通过工具栏图标或右键菜单使用）。</p>
+        <div id="site-list" class="site-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="save-btn" class="btn btn-primary" type="button" data-i18n="btnSave">保存设置</button>
+        <span id="save-status" class="save-status" hidden></span>
+      </footer>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
