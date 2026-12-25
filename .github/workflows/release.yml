@@ -5,6 +5,11 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Create or update GitHub Release"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -99,14 +104,24 @@ jobs:
           if-no-files-found: error
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           V="${{ steps.version.outputs.version }}"
-          gh release create "${GITHUB_REF_NAME}" \
-            "dist/vrchat-playback-helper-${V}-chrome.zip" \
-            "dist/vrchat-playback-helper-${V}-firefox.xpi" \
-            "dist/vrchat-playback-helper-${V}-source.zip" \
-            dist/SHA256SUMS.txt \
-            --generate-notes
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+          else
+            TAG_NAME="v${V}"
+          fi
+          ASSETS=(
+            "dist/vrchat-playback-helper-${V}-chrome.zip"
+            "dist/vrchat-playback-helper-${V}-firefox.xpi"
+            "dist/vrchat-playback-helper-${V}-source.zip"
+            "dist/SHA256SUMS.txt"
+          )
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "${ASSETS[@]}" --clobber
+          else
+            gh release create "${TAG_NAME}" "${ASSETS[@]}" --target "${GITHUB_SHA}" --generate-notes
+          fi
