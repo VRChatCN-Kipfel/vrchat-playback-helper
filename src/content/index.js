@@ -6,7 +6,8 @@ const INLINE_HOST_ID = 'vrchat-playback-helper-inline';
 const FLOATING_POS_KEY = 'vrcFloatingPos';
 const ORB_SIZE = 42;
 const VIEWPORT_PAD = 8;
-const ext = globalThis.browser || globalThis.chrome;
+const IS_USERSCRIPT = typeof __VRC_USERSCRIPT_EXT__ !== 'undefined';
+const ext = IS_USERSCRIPT ? __VRC_USERSCRIPT_EXT__ : (globalThis.browser || globalThis.chrome);
 
 const FALLBACK_LABELS = {
   extName: 'VRChat 播放小助手',
@@ -26,6 +27,18 @@ const FALLBACK_LABELS = {
   labelTrack: '音轨模式',
   labelVocal: '人声比例',
   labelPreview: '生成地址预览',
+  btnOpenOptions: '设置',
+  labelWorld: '自定义世界 ID（可选）',
+  placeholderWorld: '1-64 位字母/数字/下划线',
+  labelEnableWorldPush: '启用「推送到世界槽位（/p）」功能',
+  labelEnableInline: '页面原生嵌入',
+  sectionLanguage: '界面语言',
+  langAuto: '跟随浏览器',
+  langZhCN: '简体中文',
+  langJa: '日本語',
+  langEn: 'English',
+  btnSave: '保存设置',
+  msgSaved: '设置已保存',
   kindVideo: '视频',
   kindMusic: '音乐',
   kindPlaylist: '歌单',
@@ -150,6 +163,14 @@ function updateMenuPlacement(shadow) {
 }
 
 async function copyText(text) {
+  if (IS_USERSCRIPT && typeof GM_setClipboard === 'function') {
+    try {
+      GM_setClipboard(text, 'text');
+      return true;
+    } catch {
+      // Fallback below.
+    }
+  }
   if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
     try {
       await navigator.clipboard.writeText(text);
@@ -602,6 +623,42 @@ function createFloatingStyles() {
     .vrc-toast[data-tone="error"] {
       background: rgba(185, 28, 28, 0.95);
     }
+    .vrc-gm-details {
+      border-top: 1px solid var(--menu-border);
+      padding-top: 8px;
+      font-size: 11.5px;
+      color: var(--menu-muted);
+    }
+    .vrc-gm-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+    .vrc-gm-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .vrc-gm-input,
+    .vrc-gm-select {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 7px;
+      border: 1px solid var(--menu-border);
+      background: var(--menu-surface);
+      color: var(--menu-text);
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .vrc-gm-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--menu-text);
+      cursor: pointer;
+    }
   `;
 }
 
@@ -791,6 +848,42 @@ function createInlineStyles() {
     }
     .vrc-toast[data-tone="error"] {
       background: rgba(185, 28, 28, 0.95);
+    }
+    .vrc-gm-details {
+      border-top: 1px solid var(--menu-border);
+      padding-top: 8px;
+      font-size: 11.5px;
+      color: var(--menu-muted);
+    }
+    .vrc-gm-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+    .vrc-gm-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .vrc-gm-input,
+    .vrc-gm-select {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 7px;
+      border: 1px solid var(--menu-border);
+      background: var(--menu-surface);
+      color: var(--menu-text);
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .vrc-gm-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--menu-text);
+      cursor: pointer;
     }
   `;
 }
@@ -1177,6 +1270,101 @@ function renderFloatingWidget(_mediaUrl, info) {
   }
   menu.appendChild(actions);
 
+  // Compact inline settings block for Userscript (no standalone Options page)
+  if (IS_USERSCRIPT) {
+    const details = document.createElement('details');
+    details.className = 'vrc-gm-details';
+    const summary = document.createElement('summary');
+    summary.textContent = formatLabel('btnOpenOptions');
+    details.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'vrc-gm-body';
+
+    const worldInput = document.createElement('input');
+    worldInput.type = 'text';
+    worldInput.className = 'vrc-gm-input';
+    worldInput.maxLength = 64;
+    worldInput.value = currentSettings.world || '';
+    worldInput.placeholder = formatLabel('placeholderWorld');
+
+    const worldLabel = document.createElement('label');
+    worldLabel.className = 'vrc-field';
+    const worldSpan = document.createElement('span');
+    worldSpan.className = 'vrc-label';
+    worldSpan.textContent = formatLabel('labelWorld');
+    worldLabel.appendChild(worldSpan);
+    worldLabel.appendChild(worldInput);
+    body.appendChild(worldLabel);
+
+    const pushRow = document.createElement('label');
+    pushRow.className = 'vrc-gm-check';
+    const pushCheck = document.createElement('input');
+    pushCheck.type = 'checkbox';
+    pushCheck.checked = Boolean(currentSettings.enableWorldPush);
+    const pushText = document.createElement('span');
+    pushText.textContent = formatLabel('labelEnableWorldPush');
+    pushRow.appendChild(pushCheck);
+    pushRow.appendChild(pushText);
+    body.appendChild(pushRow);
+
+    const inlineRow = document.createElement('label');
+    inlineRow.className = 'vrc-gm-check';
+    const inlineCheck = document.createElement('input');
+    inlineCheck.type = 'checkbox';
+    inlineCheck.checked = currentSettings.enableInlineButton !== false;
+    const inlineText = document.createElement('span');
+    inlineText.textContent = formatLabel('labelEnableInline');
+    inlineRow.appendChild(inlineCheck);
+    inlineRow.appendChild(inlineText);
+    body.appendChild(inlineRow);
+
+    const langSelect = document.createElement('select');
+    langSelect.className = 'vrc-gm-select';
+    for (const [val, key] of [
+      ['auto', 'langAuto'],
+      ['zh_CN', 'langZhCN'],
+      ['ja', 'langJa'],
+      ['en', 'langEn']
+    ]) {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = formatLabel(key);
+      if ((currentSettings.uiLang || 'auto') === val) {
+        opt.selected = true;
+      }
+      langSelect.appendChild(opt);
+    }
+    body.appendChild(langSelect);
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'vrc-btn vrc-primary';
+    saveBtn.textContent = formatLabel('btnSave');
+    saveBtn.addEventListener('click', async () => {
+      const nextWorld = worldInput.value.trim();
+      if (nextWorld && !isValidWorldId(nextWorld)) {
+        notify(formatLabel('worldInvalid'), 'error');
+        return;
+      }
+      const area = ext.storage.sync || ext.storage.local;
+      await area.set({
+        world: nextWorld,
+        enableWorldPush: pushCheck.checked,
+        enableInlineButton: inlineCheck.checked,
+        uiLang: langSelect.value,
+        apiVersion: localApiVersion,
+        musicTrack: localTrack,
+        vocalLevel: localVocal
+      });
+      notify(formatLabel('msgSaved'));
+    });
+    body.appendChild(saveBtn);
+
+    details.appendChild(body);
+    menu.appendChild(details);
+  }
+
   // Free drag + click-to-toggle on orb
   let pointerId = null;
   let startX = 0;
@@ -1321,7 +1509,7 @@ function evaluateAndRender() {
   const effectiveUrl = resolveDocumentMediaUrl(document, window);
   const info = detectMediaKind(effectiveUrl);
 
-  if (!isDetailPageUrl(info) || currentSettings.disabledSites.includes(info.siteId)) {
+  if (!isDetailPageUrl(info, { allowYoutube: IS_USERSCRIPT }) || currentSettings.disabledSites.includes(info.siteId)) {
     removeAllWidgets();
     return;
   }
@@ -1352,7 +1540,7 @@ function hookNavigationChanges() {
       return;
     }
     const info = detectMediaKind(current);
-    if (!isDetailPageUrl(info) || currentSettings.disabledSites.includes(info.siteId)) {
+    if (!isDetailPageUrl(info, { allowYoutube: IS_USERSCRIPT }) || currentSettings.disabledSites.includes(info.siteId)) {
       return;
     }
     if (!findExistingInlineHost()) {

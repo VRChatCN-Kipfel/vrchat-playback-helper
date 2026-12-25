@@ -11,8 +11,10 @@ if (args.has('--target=chrome')) {
   targets.push('chrome');
 } else if (args.has('--target=firefox')) {
   targets.push('firefox');
+} else if (args.has('--target=userscript')) {
+  targets.push('userscript');
 } else {
-  targets.push('chrome', 'firefox');
+  targets.push('chrome', 'firefox', 'userscript');
 }
 const shouldPack = args.has('--pack');
 
@@ -208,7 +210,96 @@ function packTarget(target) {
   console.log(`Packed ${target} -> ${path.relative(ROOT, outFile)}`);
 }
 
+function buildUserscript() {
+  fs.mkdirSync(DIST, { recursive: true });
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const baseManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifests/base.json'), 'utf8'));
+  const zh = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales/zh_CN/messages.json'), 'utf8'));
+  const ja = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales/ja/messages.json'), 'utf8'));
+  const en = JSON.parse(fs.readFileSync(path.join(ROOT, '_locales/en/messages.json'), 'utf8'));
+
+  const baseMatches = baseManifest.content_scripts[0].matches || [];
+  const matches = [
+    ...baseMatches,
+    '*://www.youtube.com/*',
+    '*://m.youtube.com/*',
+    '*://youtu.be/*'
+  ];
+  const releaseBase = 'https://github.com/VRChatCN-Kipfel/vrchat-playback-helper/releases/latest/download/vrchat-playback-helper.user.js';
+
+  const headerLines = [
+    '// ==UserScript==',
+    `// @name         ${zh.extName.message}`,
+    `// @name:ja      ${ja.extName.message}`,
+    `// @name:en      ${en.extName.message}`,
+    '// @namespace    https://github.com/VRChatCN-Kipfel/vrchat-playback-helper',
+    `// @version      ${pkg.version}`,
+    `// @description  ${zh.extDescription.message}`,
+    `// @description:ja ${ja.extDescription.message}`,
+    `// @description:en ${en.extDescription.message}`,
+    '// @author       VRChatCN-Kipfel',
+    '// @license      MIT',
+    '// @homepageURL  https://github.com/VRChatCN-Kipfel/vrchat-playback-helper',
+    '// @supportURL   https://github.com/VRChatCN-Kipfel/vrchat-playback-helper/issues',
+    `// @downloadURL  ${releaseBase}`,
+    `// @updateURL    ${releaseBase}`,
+    ...matches.map((m) => `// @match        ${m}`),
+    '// @grant        GM_getValue',
+    '// @grant        GM_setValue',
+    '// @grant        GM_setClipboard',
+    '// @grant        GM_xmlhttpRequest',
+    '// @grant        GM_registerMenuCommand',
+    '// @connect      api.kipfel.link',
+    '// @run-at       document-idle',
+    '// @noframes',
+    '// ==/UserScript=='
+  ];
+
+  const localesJson = JSON.stringify({ zh_CN: zh, ja, en }, null, 2);
+  const urlBuilder = stripModuleSyntax(
+    fs.readFileSync(path.join(ROOT, 'src/shared/url-builder.js'), 'utf8')
+  );
+  const siteRules = stripModuleSyntax(
+    fs.readFileSync(path.join(ROOT, 'src/shared/site-rules.js'), 'utf8')
+  );
+  const gmShim = fs.readFileSync(path.join(ROOT, 'src/userscript/gm-shim.js'), 'utf8');
+  const contentEntry = stripModuleSyntax(
+    fs.readFileSync(path.join(ROOT, 'src/content/index.js'), 'utf8')
+  );
+
+  const output = [
+    ...headerLines,
+    '',
+    '(() => {',
+    '  "use strict";',
+    '',
+    `  const __VRC_LOCALES__ = ${localesJson};`,
+    '',
+    '  // --- src/shared/url-builder.js ---',
+    urlBuilder.trim(),
+    '',
+    '  // --- src/shared/site-rules.js ---',
+    siteRules.trim(),
+    '',
+    '  // --- src/userscript/gm-shim.js ---',
+    gmShim.trim(),
+    '',
+    '  // --- src/content/index.js ---',
+    contentEntry.trim(),
+    '})();',
+    ''
+  ].join('\n');
+
+  const outFile = path.join(DIST, 'vrchat-playback-helper.user.js');
+  fs.writeFileSync(outFile, output, 'utf8');
+  console.log(`Built userscript -> ${path.relative(ROOT, outFile)}`);
+}
+
 for (const target of targets) {
+  if (target === 'userscript') {
+    buildUserscript();
+    continue;
+  }
   buildTarget(target);
   if (shouldPack) {
     packTarget(target);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { isDetailPageUrl } from '../src/shared/site-rules.js';
 import {
   DEFAULT_SETTINGS,
   buildPlaybackUrl,
@@ -148,4 +149,10 @@ test('detects and normalizes Douyin modal_id and vid URLs', () => {
     cleanMediaUrl('https://www.douyin.com/discover?vid=7713144276187696393'),
     'https://www.douyin.com/video/7713144276187696393'
   );
+});
+
+test('excludes YouTube in extension mode but allows it for userscript mode', () => {
+  const yt = detectMediaKind('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  assert.equal(isDetailPageUrl(yt), false);
+  assert.equal(isDetailPageUrl(yt, { allowYoutube: true }), true);
 });

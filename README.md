@@ -26,15 +26,22 @@
 
 - Node.js `>= 18.0.0`
 
+## 安装方式
+
+- **Firefox**：在 Releases 下载 `.xpi` 或等待 Firefox Add-ons 商店上架。
+- **Edge / Chrome（扩展）**：在 Releases 下载 `*-chrome.zip`，解压后开启开发者模式「加载已解压的扩展程序」；Edge 商店版审核中。
+- **油猴脚本（Tampermonkey / Violentmonkey / 脚本猫，推荐给 Chrome 用户免开发者模式安装与自动更新）**：直接安装 [vrchat-playback-helper.user.js](https://github.com/VRChatCN-Kipfel/vrchat-playback-helper/releases/latest/download/vrchat-playback-helper.user.js)。油猴版同样包含右上角可拖动悬浮球（内嵌紧凑设置面板）、详情页内嵌按钮、自定义 `world` ID 推送（`/p`），并额外支持在 YouTube 页面显示悬浮球。
+
 ## 命令
 
 ```bash
-npm run icons          # 生成 16/48/128 PNG 图标（assets/）
-npm test               # 运行 URL 清洗与参数拼接单元测试
-npm run build          # 构建 dist/chrome/ 与 dist/firefox/
-npm run build:chrome   # 仅构建 Chrome / Edge
-npm run build:firefox  # 仅构建 Firefox
-npm run pack           # 构建并打包为 .zip（Chrome）与 .xpi（Firefox）
+npm run icons            # 生成 16/48/128 PNG 图标（assets/）
+npm test                 # 运行 URL 清洗与参数拼接单元测试
+npm run build            # 构建 Chrome、Firefox 与油猴脚本
+npm run build:chrome     # 仅构建 Chrome / Edge
+npm run build:firefox    # 仅构建 Firefox
+npm run build:userscript # 仅构建油猴脚本（dist/vrchat-playback-helper.user.js）
+npm run pack             # 构建全部目标并打包 .zip / .xpi
 ```
 
 ## 目录结构

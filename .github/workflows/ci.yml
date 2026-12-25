@@ -38,6 +38,7 @@ jobs:
           node --check dist/chrome/popup/popup.js
           node --check dist/chrome/options/options.js
           node --check dist/chrome/offscreen/offscreen.js
+          node --check dist/vrchat-playback-helper.user.js
 
       - name: Validate manifests and locales JSON
         run: |
@@ -64,4 +65,5 @@ jobs:
           path: |
             dist/vrchat-playback-helper-chrome.zip
             dist/vrchat-playback-helper-firefox.xpi
+            dist/vrchat-playback-helper.user.js
           if-no-files-found: error

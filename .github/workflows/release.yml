@@ -59,6 +59,7 @@ jobs:
           node --check dist/chrome/popup/popup.js
           node --check dist/chrome/options/options.js
           node --check dist/chrome/offscreen/offscreen.js
+          node --check dist/vrchat-playback-helper.user.js
 
       - name: Validate built manifests and version
         run: |
@@ -88,7 +89,8 @@ jobs:
             sha256sum \
               "vrchat-playback-helper-${V}-chrome.zip" \
               "vrchat-playback-helper-${V}-firefox.xpi" \
-              "vrchat-playback-helper-${V}-source.zip" > SHA256SUMS.txt
+              "vrchat-playback-helper-${V}-source.zip" \
+              "vrchat-playback-helper.user.js" > SHA256SUMS.txt
           )
           cat dist/SHA256SUMS.txt
 
@@ -100,6 +102,7 @@ jobs:
             dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-chrome.zip
             dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-firefox.xpi
             dist/vrchat-playback-helper-${{ steps.version.outputs.version }}-source.zip
+            dist/vrchat-playback-helper.user.js
             dist/SHA256SUMS.txt
           if-no-files-found: error
 
@@ -118,6 +121,7 @@ jobs:
             "dist/vrchat-playback-helper-${V}-chrome.zip"
             "dist/vrchat-playback-helper-${V}-firefox.xpi"
             "dist/vrchat-playback-helper-${V}-source.zip"
+            "dist/vrchat-playback-helper.user.js"
             "dist/SHA256SUMS.txt"
           )
           if gh release view "${TAG_NAME}" >/dev/null 2>&1; then

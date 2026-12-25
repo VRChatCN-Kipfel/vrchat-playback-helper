@@ -1,6 +1,6 @@
 {
   "name": "vrchat-playback-helper",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "VRChat 播放小助手 - 基于 api.kipfel.link（docs.api.vrchat.kipfel.wiki）的跨浏览器 MV3 扩展（CRX / XPI）",
@@ -28,6 +28,7 @@
     "build": "node scripts/build.mjs",
     "build:chrome": "node scripts/build.mjs --target=chrome",
     "build:firefox": "node scripts/build.mjs --target=firefox",
+    "build:userscript": "node scripts/build.mjs --target=userscript",
     "pack": "node scripts/build.mjs --pack"
   },
   "engines": {

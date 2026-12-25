@@ -133,9 +133,13 @@ export function findInlineMountTarget(siteId, doc) {
 
 /**
  * Return true if the URL is a concrete detail page where the floating button should appear.
+ * Chrome/Firefox extension keeps YouTube excluded; userscript opts in with `{ allowYoutube: true }`.
  */
-export function isDetailPageUrl(info) {
-  if (!info || !info.supported || info.isYoutube) {
+export function isDetailPageUrl(info, options = {}) {
+  if (!info || !info.supported) {
+    return false;
+  }
+  if (info.isYoutube && !options.allowYoutube) {
     return false;
   }
   return (
